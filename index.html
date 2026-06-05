@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Mine Site</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .mine-site {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #2a2a2a 0%, #4a4a4a 50%, #1a1a1a 100%);
+            border: 3px solid #ff6600;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8), inset 0 0 50px rgba(255,102,0,0.1);
+        }
+        
+        /* Sky/Background */
+        .sky {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+        }
+        
+        /* Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60%;
+            background: linear-gradient(180deg, #4a4a4a 0%, #2a2a2a 100%);
+        }
+        
+        /* Mine Entrance */
+        .entrance {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 200px;
+        }
+        
+        .entrance-arch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 80px;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            border: 4px solid #333;
+            border-bottom: none;
+            border-radius: 75px 75px 0 0;
+            box-shadow: inset 0 -5px 20px rgba(0,0,0,0.8), 0 5px 15px rgba(0,0,0,0.6);
+        }
+        
+        .entrance-door {
+            position: absolute;
+            left: 50%;
+            top: 80px;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 120px;
+            background: linear-gradient(90deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+            border: 2px solid #1a1a1a;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.9), 0 0 20px rgba(255,102,0,0.3);
+        }
+        
+        .light-glow {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 40px;
+            background: radial-gradient(ellipse at center, #ff8800 0%, transparent 70%);
+            filter: blur(20px);
+            opacity: 0.6;
+        }
+        
+        /* Mining Equipment */
+        .equipment {
+            position: absolute;
+            display: flex;
+            gap: 40px;
+            width: 100%;
+            bottom: 20%;
+            padding: 0 20px;
+        }
+        
+        /* Crane */
+        .crane {
+            position: relative;
+            width: 100px;
+            height: 150px;
+        }
+        
+        .crane-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 20px;
+            background: linear-gradient(180deg, #ff8800 0%, #cc6600 100%);
+            border: 2px solid #994400;
+            border-radius: 3px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.5);
+        }
+        
+        .crane-tower {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100px;
+            background: linear-gradient(90deg, #ff8800 0%, #ffaa22 50%, #ff8800 100%);
+            box-shadow: 0 0 10px rgba(255,136,0,0.5);
+        }
+        
+        .crane-arm {
+            position: absolute;
+            bottom: 115px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 10px;
+            background: linear-gradient(90deg, #ff8800 0%, #ffaa22 50%, #ff8800 100%);
+            transform-origin: 0 50%;
+            transform: translateX(0) rotate(-25deg);
+            box-shadow: 0 0 15px rgba(255,136,0,0.4);
+        }
+        
+        .hook {
+            position: absolute;
+            bottom: 45px;
+            left: 45%;
+            width: 6px;
+            height: 30px;
+            background: linear-gradient(90deg, #cccccc 0%, #ffffff 50%, #cccccc 100%);
+            border-radius: 3px;
+            box-shadow: 0 0 8px rgba(200,200,200,0.6);
+        }
+        
+        /* Mining Cart */
+        .cart {
+            position: relative;
+            width: 80px;
+            height: 50px;
+        }
+        
+        .cart-body {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 35px;
+            background: linear-gradient(180deg, #aa0000 0%, #880000 100%);
+            border: 2px solid #660000;
+            border-radius: 5px 5px 0 0;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.4), 0 5px 10px rgba(0,0,0,0.5);
+        }
+        
+        .cart-wheel {
+            position: absolute;
+            bottom: -5px;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle, #333333 0%, #111111 100%);
+            border: 2px solid #000;
+            border-radius: 50%;
+            box-shadow: inset 0 0 3px rgba(0,0,0,0.8);
+        }
+        
+        .cart-wheel:nth-child(1) { left: 10px; }
+        .cart-wheel:nth-child(2) { right: 10px; }
+        
+        /* Ore Piles */
+        .ore-piles {
+            position: absolute;
+            display: flex;
+            gap: 20px;
+            right: 30px;
+            bottom: 15%;
+        }
+        
+        .ore-pile {
+            width: 50px;
+            height: 60px;
+            background: linear-gradient(135deg, #8b4513 0%, #654321 50%, #3d2817 100%);
+            border: 2px solid #5a3a1a;
+            border-radius: 50% 50% 30% 30%;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.4), 0 5px 15px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        
+        .ore-pile::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 10%;
+            width: 80%;
+            height: 60%;
+            background: linear-gradient(135deg, #a0522d 0%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+        
+        /* Rocks */
+        .rocks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding-bottom: 15%;
+            overflow: hidden;
+        }
+        
+        .rock {
+            width: 30px;
+            height: 35px;
+            background: linear-gradient(135deg, #5a5a5a 0%, #3a3a3a 100%);
+            border: 1px solid #4a4a4a;
+            border-radius: 40% 50% 45% 55%;
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.5), 0 3px 8px rgba(0,0,0,0.6);
+        }
+        
+        .rock:nth-child(2) { transform: scaleX(-1) rotate(15deg); }
+        .rock:nth-child(3) { transform: rotate(-20deg); }
+        .rock:nth-child(4) { transform: scaleY(1.2) rotate(10deg); }
+        .rock:nth-child(5) { transform: scaleX(-1) rotate(-15deg); }
+        
+        /* Track */
+        .track {
+            position: absolute;
+            bottom: 12%;
+            left: 5%;
+            width: 40%;
+            height: 8px;
+            background: linear-gradient(90deg, #666666 0%, #555555 50%, #666666 100%);
+            border: 1px solid #444;
+            border-radius: 4px;
+            box-shadow: inset 0 -2px 4px rgba(0,0,0,0.6), 0 2px 5px rgba(0,0,0,0.5);
+        }
+        
+        /* Info Panel */
+        .info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #ff6600;
+            padding: 15px;
+            border: 2px solid #ff6600;
+            border-radius: 5px;
+            font-size: 12px;
+            max-width: 200px;
+            z-index: 10;
+        }
+        
+        .info h3 {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        /* Details Panel */
+        .details {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 15px;
+            border: 2px solid #ff6600;
+            border-radius: 5px;
+            font-size: 11px;
+            max-width: 180px;
+            z-index: 10;
+        }
+        
+        .details h4 {
+            color: #ff6600;
+            margin-bottom: 8px;
+        }
+        
+        .details p {
+            margin: 4px 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏭 3D Mine Site</h1>
+        
+        <div class="mine-site">
+            <!-- Sky Background -->
+            <div class="sky"></div>
+            
+            <!-- Ground -->
+            <div class="ground"></div>
+            
+            <!-- Mine Entrance -->
+            <div class="entrance">
+                <div class="entrance-arch"></div>
+                <div class="entrance-door">
+                    <div class="light-glow"></div>
+                </div>
+            </div>
+            
+            <!-- Equipment -->
+            <div class="equipment">
+                <!-- Crane -->
+                <div class="crane">
+                    <div class="crane-base"></div>
+                    <div class="crane-tower"></div>
+                    <div class="crane-arm"></div>
+                    <div class="hook"></div>
+                </div>
+                
+                <!-- Mining Cart -->
+                <div style="margin-left: 80px;">
+                    <div class="cart">
+                        <div class="cart-body"></div>
+                        <div class="cart-wheel"></div>
+                        <div class="cart-wheel"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Track -->
+            <div class="track"></div>
+            
+            <!-- Rocks -->
+            <div class="rocks">
+                <div class="rock"></div>
+                <div class="rock"></div>
+                <div class="rock"></div>
+                <div class="rock"></div>
+                <div class="rock"></div>
+            </div>
+            
+            <!-- Ore Piles -->
+            <div class="ore-piles">
+                <div class="ore-pile"></div>
+                <div class="ore-pile"></div>
+                <div class="ore-pile"></div>
+            </div>
+            
+            <!-- Info Panel -->
+            <div class="info">
+                <h3>MINE SITE</h3>
+                <p>🏭 Active Mining Operation</p>
+                <p>📍 Location: Underground</p>
+                <p>⚙️ Status: Operational</p>
+            </div>
+            
+            <!-- Details Panel -->
+            <div class="details">
+                <h4>Equipment</h4>
+                <p>✓ Crane System</p>
+                <p>✓ Mining Cart</p>
+                <p>✓ Track System</p>
+                <p>✓ Entrance Portal</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
